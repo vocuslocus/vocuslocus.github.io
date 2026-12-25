@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ألعاب ومواقع ساويتها</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="وادي الجمر، ورشة السما، ومرسال: ألعاب ومواقع بالعربي، بتفتح دغري من المتصفح.">
+<meta property="og:title" content="ألعاب ومواقع ساويتها">
+<meta property="og:description" content="وادي الجمر، ورشة السما، ومرسال: بتفتح دغري من المتصفح.">
+<meta property="og:image" content="https://vocuslocus.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath fill='%235a1f25' d='M20 0h10v30H20z'/%3E%3Cpath fill='%23f5c33c' d='M10 0h10v30H10z'/%3E%3Cpath fill='%2314586b' d='M0 0h10v30H0z'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Lalezar;font-display:swap;src:url(fonts/lalezar-ar.woff2);unicode-range:U+600-6FF,U+750-77F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:Lalezar;font-display:swap;src:url(fonts/lalezar-la.woff2);unicode-range:U+0-FF,U+2000-200B,U+2010-206F}
+@font-face{font-family:Baloo;font-display:swap;src:url(fonts/baloo-ar.woff2);font-weight:400 800;unicode-range:U+600-6FF,U+750-77F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:Baloo;font-display:swap;src:url(fonts/baloo-la.woff2);font-weight:400 800;unicode-range:U+0-FF,U+2000-200B,U+2010-206F}
+@font-face{font-family:Rakkas;font-display:swap;src:url(fonts/rakkas-ar.woff2)}
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:#fff;color:#2c1a33;font:17px/1.6 Baloo,Tahoma,sans-serif}
+header{padding:22px 24px 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 28px}
+h1,h2{font-family:Lalezar,Tahoma,sans-serif;font-weight:400;margin:0;line-height:1.15}
+h1{font-size:clamp(32px,4vw,48px)}
+p{margin:0}
+main{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.p{--bg:#5a1f25;--ink:#fff;--btn:#fff;--bi:#2c1a33;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);text-decoration:none}
+.pic{flex:1 1 300px;min-height:300px;overflow:hidden;position:relative}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.p:hover img{transform:scale(1.04)}
+.edge{height:18px;flex:none}
+.t{padding:22px 24px 28px;display:grid;gap:8px;justify-items:start;align-content:start}
+.t h2{font-size:clamp(40px,4.4vw,60px)}
+.t p{max-width:42ch}
+.go{margin-top:10px;background:var(--btn);color:var(--bi);font-weight:700;padding:9px 26px;min-height:46px;border-radius:8px}
+.p:hover .go{text-decoration:underline;text-underline-offset:5px}
+.p:focus-visible{outline:5px solid #2c1a33;outline-offset:-5px;box-shadow:inset 0 0 0 8px #fff}
+.wadi{--ink:#f3e6c8;--btn:#b23a34;--bi:#fff}
+.wadi h2{font-family:Rakkas,Lalezar,serif}
+.wadi .edge{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18' shape-rendering='crispEdges'%3E%3Cg fill='%23f3e6c8'%3E%3Cpath d='M16 1h4v4h-4zM12 5h4v4h-4zM20 5h4v4h-4zM16 9h4v4h-4zM8 9h4v4H8zM24 9h4v4h-4z'/%3E%3Cpath d='M0 5h4v4H0zM32 5h4v4h-4z' fill='%23d8ae5a'/%3E%3C/g%3E%3Cpath d='M0 15h36v2H0z' fill='%23b23a34'/%3E%3C/svg%3E")}
+.warsha{--bg:#f5c33c;--ink:#2c1a33;--btn:#cf3527;--bi:#fff}
+.warsha .edge{background:radial-gradient(circle at 18px 0,#cf3527 17px,#2c1a33 17.5px 19px,transparent 19.5px) 0 0/36px 18px}
+.warsha img{object-position:50% 40%}
+.mersal{--bg:#14586b;--btn:#fff;--bi:#14586b}
+.mersal .edge{background:repeating-linear-gradient(120deg,#c8322b 0 18px,#fff 18px 34px,#14586b 34px 52px,#fff 52px 68px)}
+#new{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+#new .t{padding-block:40px;flex:1}
+#new .p:nth-child(3n+1){--bg:#6f3d5c}#new .p:nth-child(3n+2){--bg:#a8432a}#new .p:nth-child(3n){--bg:#4d5a2c}
+footer{padding:16px 24px;font-size:14px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}.pic{flex:none;min-height:0;aspect-ratio:5/4}}
+@media(prefers-reduced-motion:reduce){.pic img{transition:none}.p:hover img{transform:none}}
+</style>
+</head>
+<body>
+<header><h1>ألعاب ومواقع ساويتها</h1><p>اختار واحد وبيفتح دغري من المتصفح.</p></header>
+<main>
+<a class="p wadi" data-r="wadi-al-jamr" href="/wadi-al-jamr/"><div class="pic"><img src="img/wadi.webp" alt="ضيعة وادي الجمر: الطابون والبسطة والبير"></div><div class="edge"></div><div class="t"><h2>وادي الجمر</h2><p>لعبة بقاء بعالم مفتوح. احفر وازرع وعمّر بيتك، وانتبه من وحوش حكايات الشام.</p><span class="go">العب</span></div></a>
+<a class="p warsha" data-r="warshat-alsama" href="/warshat-alsama/"><div class="pic"><img src="img/warsha.webp" alt="واجهة ورشة السما للمفرقعات"></div><div class="edge"></div><div class="t"><h2>ورشة السما</h2><p>لعبة ورشة ألعاب نارية. ركّب وصفاتك، بيعها بالمحل، وطلّع عروضك عالسما.</p><span class="go">العب</span></div></a>
+<a class="p mersal" data-r="mersal" href="/mersal/"><div class="pic"><img src="img/mersal.webp" alt="خريطة عليها قنينة مسافرة من بيروت للشبونة"></div><div class="edge"></div><div class="t"><h2>مرسال</h2><p>رسائل بتاخد وقتها. ابعتها مع حمام زاجل أو بقنينة بالبحر، وبتوصل حسب المسافة الحقيقية.</p><span class="go">ابعت رسالة</span></div></a>
+</main>
+<section id="new" aria-label="مشاريع تانية"></section>
+<footer>خريطة مرسال: <a dir="ltr" href="https://www.mapbox.com/about/maps/" style="color:inherit;display:inline-block">© Mapbox</a> <a dir="ltr" href="https://www.openstreetmap.org/copyright" style="color:inherit;display:inline-block">© OpenStreetMap</a></footer>
+<script>
+// Adds any other public repo that has a live GitHub Pages site.
+(async()=>{
+  const user='vocuslocus',own=user+'.github.io';
+  const have=new Set([own,...[...document.querySelectorAll('[data-r]')].map(a=>a.dataset.r)]);
+  const res=await fetch(`https://api.github.com/users/${user}/repos?per_page=100&sort=created`);
+  if(!res.ok)return;
+  const repos=(await res.json()).filter(r=>r.has_pages&&!r.fork&&!r.archived&&!have.has(r.name));
+  const cards=await Promise.all(repos.map(async r=>{
+    const href=`/${encodeURIComponent(r.name)}/`;
+    try{
+      const page=await fetch(href);if(!page.ok)return;   // not live, so not shown
+      const d=new DOMParser().parseFromString(await page.text(),'text/html');
+      const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+      const a=el('a','p'),t=el('div','t');a.href=href;
+      t.append(el('h2','',d.title.trim()||r.name));
+      const about=d.querySelector('meta[name=description]')?.content||r.description;
+      if(about)t.append(el('p','',about));
+      t.append(el('span','go','افتح'));a.append(t);return a;
+    }catch{}
+  }));
+  document.getElementById('new').append(...cards.filter(Boolean));
+})().catch(()=>{});
+</script>
+</body>
+</html>
