@@ -62,15 +62,35 @@ dt,dd,.race b{font-size:16px}dt{font-weight:600}
 .more a{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr) auto;gap:6px 28px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line);text-decoration:none}
 .more strong{font:700 22px/1.4 Alexandria,Tahoma,sans-serif}.more a:hover strong{color:var(--red)}.more span{font-weight:600}
 
+.say{background:var(--red);color:#fff;padding-block:clamp(56px,7vw,104px)}
+.say .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
+form{background:#fff;color:var(--ink);border-radius:14px;padding:clamp(20px,3vw,36px);display:grid;gap:8px}
+form label{font-weight:600;font-size:16px}small{font-weight:400;font-size:14px;color:var(--mute)}
+input,select,textarea{font:inherit;color:inherit;width:100%;min-height:48px;padding:9px 14px;background:#fff;border:1.5px solid #77737f;border-radius:8px}
+textarea{resize:vertical;display:block}form>select,form>textarea{margin-bottom:10px}
+form :is(input,select,textarea):focus-visible{outline:3px solid #1b1a1f;outline-offset:1px;border-radius:8px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.two>div{display:grid;gap:8px}
+.robot{display:flex;align-items:center;gap:14px;border:1.5px solid #77737f;border-radius:8px;padding:12px 16px;margin:12px 0 8px;min-height:60px;cursor:pointer}
+.robot input{appearance:none;flex:none;width:28px;height:28px;min-height:0;padding:0;border:2px solid var(--ink);border-radius:6px;cursor:pointer}
+.robot input:checked{background:#1f6b45 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.500l5 5 9-11' fill='none' stroke='%23fff' stroke-width='3.500' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat;border-color:#1f6b45}
+.wait .robot input{border-radius:50%;border-color:#1b1a1f33;border-top-color:var(--ink);animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
+form .btn{border:0;cursor:pointer;font-family:inherit;justify-content:center}form .btn:disabled{background:#d9d7dd;color:#5a5762;cursor:not-allowed}
+#fb-msg{font-weight:600;color:#1f6b45}#fb-msg.bad{color:#a82a1c}#fb-msg:empty{display:none}
+.inbox main{padding-block:40px 80px;max-width:760px}.inbox h1{text-align:start;margin:0 0 8px;max-width:none;font-size:36px}
+.inbox li{border-top:1px solid var(--line);padding:20px 0;display:grid;gap:8px;justify-items:start}.inbox .meta{font-size:15px;color:var(--mute)}.inbox .body{white-space:pre-wrap;overflow-wrap:anywhere}.inbox .from{font-weight:600;overflow-wrap:anywhere}
+.inbox form{padding:20px 0}[hidden]{display:none!important}.inbox :is(li button,#out){font:inherit;min-height:44px;padding:6px 18px;border:1.5px solid #77737f;border-radius:8px;background:#fff;color:inherit;cursor:pointer}
+#more:not([hidden])+.say{margin-top:0}
+
 footer{background:var(--ink);color:#fff;padding-block:44px}
 footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 40px}
 footer p{flex-basis:100%;font-size:14px;color:#c9c6cf;border-top:1px solid #ffffff2e;padding-top:18px}footer p a{display:inline-block}
 
 @media(max-width:900px){
- .work .wrap,.warsha .wrap{grid-template-columns:minmax(0,1fr)}.warsha .art{order:0}
+ .work .wrap,.warsha .wrap{grid-template-columns:minmax(0,1fr)}.warsha .art{order:0}.say .wrap{grid-template-columns:minmax(0,1fr)}
  .txt{max-width:640px}
 }
 @media(max-width:600px){
+ .top .wide{display:none}.two{grid-template-columns:minmax(0,1fr)}
  .wrap{width:calc(100% - 36px)}
  .top .wrap{height:56px}.top nav{gap:0 14px;flex-wrap:nowrap}.top nav a{font-size:14px;white-space:nowrap}.top .brand{font-size:17px}
  .stage{padding:0 0 38%}.stage .phone{width:35%;bottom:0}.stage .a{right:9%}.stage .b{left:9%}
@@ -80,4 +100,4 @@ footer p{flex-basis:100%;font-size:14px;color:#c9c6cf;border-top:1px solid #ffff
  .btn{width:100%;justify-content:center}.more a{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:360px){.top .brand{font-size:15px}.top nav{gap:0 10px}.top nav a{font-size:13px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.wait .robot input{animation-duration:3s}}

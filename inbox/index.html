@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><title>صندوق الملاحظات</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="inbox">
+<header class="top"><div class="wrap"><a class="brand" href="/" dir="ltr">vocuslocus</a></div></header>
+<main class="wrap"><h1>صندوق الملاحظات</h1><p id="s" role="status">عم نحمّل…</p><form id="k" hidden><label for="key">المفتاح</label><input id="key" name="key" type="password" autocomplete="current-password" dir="ltr" required><button class="btn">افتح الصندوق</button></form><ul id="l"></ul><button id="out" hidden>اطلع من الصندوق</button></main>
+<script src="../api.js"></script>
+<script>
+{
+  const s = document.getElementById('s'), l = document.getElementById('l'), about = { site: 'الموقع كله', wadi: 'وادي الجمر', warsha: 'ورشة السما', mersal: 'مرسال' };
+  const el = (t, x, c) => { const e = document.createElement(t); e.textContent = x || ''; if (c) e.className = c; return e; };
+  const count = () => { s.textContent = l.children.length ? 'عدد الملاحظات: ' + l.children.length : 'ما في ملاحظات لسا.'; };
+  const KEY = 'site.inbox', store = { get: () => { try { return localStorage.getItem(KEY); } catch { } }, set: v => { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch { } } };
+  const f = document.getElementById('k'), out = document.getElementById('out');
+  const login = bad => { store.set(''); f.hidden = false; out.hidden = true; s.textContent = bad ? 'المفتاح مو صحيح.' : 'هالصفحة لصاحب الموقع. حط مفتاحك.'; };
+  const show = async t => {
+    if (!t) return login();
+    l.replaceChildren(); s.textContent = 'عم نحمّل…';
+    try {
+      const r = await api('feedback_list', { p_key: t });
+      if (r.error) return login(1);
+      store.set(t); f.hidden = true; out.hidden = false;
+      for (const m of r.list) {
+        const li = el('li'), b = el('button', 'امسح');
+        li.append(el('p', about[m.about] + '، ' + new Date(m.created_at).toLocaleString('ar-SY', { dateStyle: 'medium', timeStyle: 'short' }), 'meta'), el('p', m.body, 'body'));
+        if (m.name || m.contact) li.append(el('p', [m.name, m.contact].filter(Boolean).join(' | '), 'from'));
+        b.onclick = async () => {
+          if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'متأكد؟ امسح'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'امسح'; }, 4000); return; }
+          b.disabled = true; try { const d = await api('feedback_delete', { p_key: t, p_id: m.id }); if (d.error) return login(1); li.remove(); count(); } catch { b.disabled = false; s.textContent = 'ما انمسحت. جرّب مرة تانية.'; }
+        };
+        li.append(b); l.append(li);
+      }
+      count();
+    } catch { s.textContent = 'ما قدرنا نحمّل الملاحظات. حدّث الصفحة.'; }
+  };
+  f.onsubmit = e => { e.preventDefault(); show(f.key.value.trim()); };
+  out.onclick = () => { l.replaceChildren(); f.reset(); login(); };
+  // The private link carries the key after #, which browsers never send to the server.
+  const fromLink = location.hash.slice(1); if (fromLink) history.replaceState(null, '', location.pathname);
+  show(fromLink || store.get());
+}
+</script>
+</body>
+</html>

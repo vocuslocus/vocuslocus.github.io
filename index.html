@@ -21,7 +21,7 @@
 <a class="skip" href="#wadi">روح للمشاريع</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="/" dir="ltr">vocuslocus</a>
-  <nav aria-label="المشاريع"><a href="#wadi">وادي الجمر</a><a href="#warsha">ورشة السما</a><a href="#mersal">مرسال</a></nav>
+  <nav aria-label="المشاريع"><a href="#wadi">وادي الجمر</a><a href="#warsha">ورشة السما</a><a href="#mersal">مرسال</a><a class="wide" href="#feedback">ملاحظات</a></nav>
 </div></header>
 
 <main>
@@ -90,12 +90,30 @@
 </div></section>
 
 <section class="more" id="more" hidden><div class="wrap"><h2>مشاريع تانية</h2><ul></ul></div></section>
+<section class="say" id="feedback"><div class="wrap">
+  <div class="txt"><h2>عندك ملاحظة؟</h2><p class="lead">مشكلة لقيتها، فكرة ناقصة، أو شي عجبك. اكتبلي وبقراها بنفسي.</p></div>
+  <form id="fb">
+    <label for="fb-about">عن شو؟</label>
+    <select id="fb-about" name="about"><option value="site">الموقع كله</option><option value="wadi">وادي الجمر</option><option value="warsha">ورشة السما</option><option value="mersal">مرسال</option></select>
+    <label for="fb-body">ملاحظتك</label>
+    <textarea id="fb-body" name="body" rows="5" maxlength="3000" required></textarea>
+    <div class="two">
+      <div><label for="fb-who">اسمك <small>(اختياري)</small></label><input id="fb-who" name="who" maxlength="60" autocomplete="name"></div>
+      <div><label for="fb-contact">إيميلك للرد <small>(اختياري)</small></label><input id="fb-contact" name="contact" maxlength="120" type="email" autocomplete="email" dir="ltr"></div>
+    </div>
+    <label class="robot"><input type="checkbox" name="robot" autocomplete="off"><span id="fb-robot-s" role="status">أنا مو روبوت</span></label>
+    <button class="btn" disabled>ابعت الملاحظة</button>
+    <p id="fb-msg" role="status"></p>
+  </form>
+</div></section>
 </main>
 
 <footer><div class="wrap">
-  <nav aria-label="روابط المشاريع"><a href="/wadi-al-jamr/">وادي الجمر</a><a href="/warshat-alsama/">ورشة السما</a><a href="/mersal/">مرسال</a></nav>
+  <nav aria-label="روابط المشاريع"><a href="/wadi-al-jamr/">وادي الجمر</a><a href="/warshat-alsama/">ورشة السما</a><a href="/mersal/">مرسال</a><a href="#feedback">ابعت ملاحظة</a></nav>
   <p>الصور من داخل المشاريع نفسها، والأسماء والرسائل فيها للتجربة. الخرائط: <a dir="ltr" href="https://www.mapbox.com/about/maps/">© Mapbox</a> <a dir="ltr" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></p>
 </div></footer>
 <script src="main.js"></script>
+<script src="api.js"></script>
+<script src="feedback.js"></script>
 </body>
 </html>
