@@ -1,0 +1,52 @@
+/* شكل صفحات الألعاب ومرسال. الألوان الخمسة لكل صفحة مكتوبة جوّا الصفحة نفسها. */
+@font-face{font-family:Alexandria;font-weight:100 900;font-display:swap;src:url(/fonts/alexandria-arabic-wght-normal.woff2);unicode-range:U+600-6FF,U+750-77F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:Alexandria;font-weight:100 900;font-display:swap;src:url(/fonts/alexandria-latin-wght-normal.woff2);unicode-range:U+0-FF,U+2000-200B,U+2010-206F}
+@font-face{font-family:Plex;font-display:swap;src:url(/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2);unicode-range:U+600-6FF,U+FB50-FEFF,U+200C-200F}
+@font-face{font-family:Plex;font-display:swap;src:url(/fonts/ibm-plex-sans-arabic-latin-400-normal.woff2);unicode-range:U+0-FF,U+2000-200B,U+2010-206F}
+@font-face{font-family:Plex;font-weight:600;font-display:swap;src:url(/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2);unicode-range:U+600-6FF,U+FB50-FEFF,U+200C-200F}
+@font-face{font-family:Plex;font-weight:600;font-display:swap;src:url(/fonts/ibm-plex-sans-arabic-latin-600-normal.woff2);unicode-range:U+0-FF,U+2000-200B,U+2010-206F}
+:root{color-scheme:light;--ink:#1d1a1c;--mute:#554f52}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:18px/1.75 Plex,Tahoma,sans-serif;color:var(--ink);background:var(--paper);overflow-x:clip}
+h1,h2,p,dl,dd,figure{margin:0}h1,h2,.name{font-family:Alexandria,Tahoma,sans-serif}
+img,video{display:block;width:100%;height:auto}a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
+.w{width:min(1120px,100% - 40px);margin-inline:auto}
+
+.hero{color:var(--on);background:linear-gradient(var(--deep) 0 calc(100% - clamp(70px,14vw,220px)),var(--paper) 0);padding-top:20px}
+.home{display:inline-block;padding:8px 0;font-size:16px}
+.intro{max-width:760px;padding:clamp(20px,3vw,40px) 0 clamp(28px,4vw,48px)}
+.name{font-weight:700;font-size:22px;color:var(--pop)}
+h1{font-size:clamp(32px,5vw,56px);line-height:1.35;font-weight:700;margin:8px 0 14px;text-wrap:balance}
+.intro p:not(.name){max-width:38em}
+.soon{display:block;margin-top:22px;font-size:20px;color:var(--pop)}
+.get{display:inline-flex;align-items:center;min-height:52px;margin-top:22px;padding:0 28px;border-radius:10px;background:var(--pop);color:#1d1a1c;font-weight:600;text-decoration:none}
+.split{background:var(--deep);padding-bottom:clamp(40px,6vw,80px)}
+.split .w{display:grid;grid-template-columns:7fr 4fr;gap:0 clamp(32px,6vw,88px);align-items:center}
+.split .home{grid-column:1/-1;justify-self:start}.split .ph{width:min(300px,76vw);justify-self:center}
+
+.ph{background:#120f11;overflow:hidden;box-shadow:0 20px 40px -18px #120f1180}
+.wide{padding:clamp(5px,.8vw,9px);border-radius:clamp(14px,2vw,26px)}.wide>*{border-radius:clamp(10px,1.500vw,19px)}
+.tall{padding:7px;border-radius:32px}.tall>*{border-radius:25px}
+
+.list{padding-block:clamp(52px,7vw,96px)}
+h2{font-size:clamp(25px,3vw,36px);line-height:1.4;font-weight:700;margin-bottom:18px}
+dl div{display:grid;grid-template-columns:3fr 8fr;gap:4px 32px;padding:18px 0;border-top:1px solid #1d1a1c2b}
+dt{font-weight:600;font-size:20px}dd{color:var(--mute);max-width:46em}
+
+.shots{background:var(--band);padding-block:clamp(44px,6vw,88px);display:grid;gap:clamp(32px,5vw,64px)}
+.wides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,40px)}
+.wides.n1{grid-template-columns:minmax(0,1fr)}.wides.n3 figure:first-child{grid-column:1/-1}
+.talls{display:flex;justify-content:center;gap:clamp(18px,4vw,56px)}.talls figure{flex:0 1 270px}
+figcaption{margin-top:10px;font-size:16px}
+
+.end{padding-block:clamp(44px,6vw,80px)}
+.end nav{display:flex;flex-wrap:wrap;gap:4px 32px;margin-bottom:24px}.end nav a{padding:10px 0;font-weight:600;font-size:20px}
+.end p{color:var(--mute);font-size:16px}.end p a{display:inline-block;padding:10px 0;margin-inline-end:24px}
+
+@media(max-width:760px){
+ body{font-size:17px}dl div,.wides,.split .w{grid-template-columns:minmax(0,1fr)}
+ .split .ph{margin-top:8px}
+ .talls{justify-content:start;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding:0 20px 8px}
+ .talls figure{flex:0 0 220px;scroll-snap-align:center}
+}
