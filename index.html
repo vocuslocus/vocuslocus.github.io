@@ -28,7 +28,7 @@
 <section class="hero">
   <div class="wrap head">
     <h1>ألعاب وتطبيقات عربية، اختار وبلّش</h1>
-    <p>8 ألعاب بتنلعب من المتصفح، تطبيق رسائل بتسافر عن جد، وتطبيقين أدوات لأندرويد.</p>
+    <p>8 ألعاب بتنلعب من المتصفح، تطبيق رسائل بتسافر عن جد، و3 تطبيقات لأندرويد.</p>
   </div>
   <div class="wrap stage">
     <figure class="phone a"><img src="img/warsha-home.webp" width="640" height="1280" alt="الشاشة الرئيسية بورشة السما"></figure>
@@ -40,6 +40,7 @@
 
 <section class="games" id="games"><div class="wrap">
   <h2>الألعاب</h2>
+  <p class="when">العب هلق من المتصفح. نسخ أندرويد قريباً على Google Play.</p>
   <ul>
     <li><a data-r="wadi-al-jamr" href="/wadi-al-jamr/"><img src="img/g-wadi.webp" width="800" height="500" loading="lazy" alt="الضيعة والطابون بوادي الجمر"><h3>وادي الجمر</h3><p>بقاء بعالم مفتوح ووحوش من حكايات الشام.</p></a></li>
     <li><a data-r="warshat-alsama" href="/warshat-alsama/"><img src="img/g-warsha.webp" width="800" height="500" loading="lazy" alt="واجهة ورشة السما"><h3>ورشة السما</h3><p>اصنع ألعاب نارية وبيعها وولّع السما.</p></a></li>
@@ -105,9 +106,11 @@
 </div></section>
 
 <section class="tools" id="tools"><div class="wrap">
-  <article data-r="voxsprite"><div class="txt"><h2>VoxSprite</h2><p class="lead">ارسم شخصيات لعبتك مكعّب مكعّب، حرّكها، وصدّرها OBJ أو GLB أو PNG. الصفحة فيها نماذج بتلفّها بإيدك.</p><a class="btn" href="/voxsprite/">افتح VoxSprite</a><p class="note">التطبيق لأندرويد 8 وأحدث.</p></div>
+  <article class="vel" data-r="velnova"><div class="txt"><h2>فيلنوفا</h2><p class="lead">متصفح هادي بيحجب الإعلانات والتتبّع، مع تبويبات خاصة ووضع قراءة ووضع Tor. بياناتك بتضل على تلفونك.</p><a class="btn" href="/velnova/">تعرّف على فيلنوفا</a><p class="note">لأندرويد 7 وأحدث. قريباً على Google Play.</p></div>
+    <div class="trio"><figure class="phone"><img loading="lazy" src="velnova/menu.webp" width="720" height="1340" alt="قائمة فيلنوفا"></figure><figure class="phone mid"><img loading="lazy" src="velnova/home.webp" width="720" height="1340" alt="الصفحة الرئيسية بفيلنوفا"></figure><figure class="phone"><img loading="lazy" src="velnova/dark.webp" width="720" height="1340" alt="المظهر الداكن"></figure></div></article>
+  <article data-r="voxsprite"><div class="txt"><h2>VoxSprite</h2><p class="lead">ارسم شخصيات لعبتك مكعّب مكعّب، حرّكها، وصدّرها OBJ أو GLB أو PNG. الصفحة فيها نماذج بتلفّها بإيدك.</p><a class="btn" href="/voxsprite/">افتح VoxSprite</a><p class="note">لأندرويد 8 وأحدث. قريباً على Google Play.</p></div>
     <figure class="win"><div class="bar"><span dir="ltr">vocuslocus.github.io/voxsprite</span></div><img loading="lazy" src="img/voxsprite.webp" width="1100" height="688" alt="بيت مبني من مكعبات بصفحة VoxSprite"></figure></article>
-  <article data-r="NetScope"><div class="txt"><h2>NetScope</h2><p class="lead">اعرف أحسن قناة للواي فاي، مين متصل بشبكتك، ووين الإشارة ضعيفة ببيتك.</p><a class="btn" href="/NetScope/">افتح NetScope</a><p class="note">التطبيق لأندرويد 8 وأحدث.</p></div>
+  <article data-r="NetScope"><div class="txt"><h2>NetScope</h2><p class="lead">اعرف أحسن قناة للواي فاي، مين متصل بشبكتك، ووين الإشارة ضعيفة ببيتك.</p><a class="btn" href="/NetScope/">افتح NetScope</a><p class="note">لأندرويد 8 وأحدث. قريباً على Google Play.</p></div>
     <div class="trio"><figure class="phone"><img loading="lazy" src="img/netscope-channels.webp" width="480" height="1040" alt="اختيار القناة الأقل ازدحاماً"></figure><figure class="phone mid"><img loading="lazy" src="img/netscope-map.webp" width="480" height="1040" alt="رسم البيت بالمشي"></figure><figure class="phone"><img loading="lazy" src="img/netscope-devices.webp" width="480" height="1040" alt="أجهزة الشبكة حول الراوتر"></figure></div></article>
 </div></section>
 
@@ -116,7 +119,7 @@
   <div class="txt"><h2>عندك ملاحظة؟</h2><p class="lead">مشكلة لقيتها، فكرة ناقصة، أو شي عجبك. اكتبلي وبقراها بنفسي.</p></div>
   <form id="fb">
     <label for="fb-about">عن شو؟</label>
-    <select id="fb-about" name="about"><option value="site">الموقع كله</option><option value="wadi">وادي الجمر</option><option value="warsha">ورشة السما</option><option value="hamama">حمامة البلد</option><option value="saqr">محاكي الصقر</option><option value="boto">بوتو</option><option value="haddha">هدّها</option><option value="autumn">درب الخريف</option><option value="alam">عالم الآلهة</option><option value="mersal">مرسال</option><option value="voxsprite">VoxSprite</option><option value="netscope">NetScope</option></select>
+    <select id="fb-about" name="about"><option value="site">الموقع كله</option><option value="wadi">وادي الجمر</option><option value="warsha">ورشة السما</option><option value="hamama">حمامة البلد</option><option value="saqr">محاكي الصقر</option><option value="boto">بوتو</option><option value="haddha">هدّها</option><option value="autumn">درب الخريف</option><option value="alam">عالم الآلهة</option><option value="mersal">مرسال</option><option value="velnova">فيلنوفا</option><option value="voxsprite">VoxSprite</option><option value="netscope">NetScope</option></select>
     <label for="fb-body">ملاحظتك</label>
     <textarea id="fb-body" name="body" rows="5" maxlength="3000" required></textarea>
     <div class="two">
@@ -131,7 +134,7 @@
 </main>
 
 <footer><div class="wrap">
-  <nav aria-label="روابط المشاريع"><a href="/wadi-al-jamr/">وادي الجمر</a><a href="/warshat-alsama/">ورشة السما</a><a href="/hamamat-al-balad/">حمامة البلد</a><a href="/saqr-simulator/">محاكي الصقر</a><a href="/boto-game/">بوتو</a><a href="/haddha/">هدّها</a><a href="/autumn-trail/">درب الخريف</a><a href="/alam-al-aliha/">عالم الآلهة</a><a href="/mersal/">مرسال</a><a dir="ltr" href="/voxsprite/">VoxSprite</a><a dir="ltr" href="/NetScope/">NetScope</a><a href="#feedback">ابعت ملاحظة</a></nav>
+  <nav aria-label="روابط المشاريع"><a href="/wadi-al-jamr/">وادي الجمر</a><a href="/warshat-alsama/">ورشة السما</a><a href="/hamamat-al-balad/">حمامة البلد</a><a href="/saqr-simulator/">محاكي الصقر</a><a href="/boto-game/">بوتو</a><a href="/haddha/">هدّها</a><a href="/autumn-trail/">درب الخريف</a><a href="/alam-al-aliha/">عالم الآلهة</a><a href="/mersal/">مرسال</a><a href="/velnova/">فيلنوفا</a><a dir="ltr" href="/voxsprite/">VoxSprite</a><a dir="ltr" href="/NetScope/">NetScope</a><a href="#feedback">ابعت ملاحظة</a></nav>
   <p>الصور من داخل المشاريع نفسها، والأسماء والرسائل فيها للتجربة. الخرائط: <a dir="ltr" href="https://www.mapbox.com/about/maps/">© Mapbox</a> <a dir="ltr" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></p>
 </div></footer>
 <script src="main.js"></script>

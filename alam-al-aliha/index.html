@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b1a33">
+<title>عالم الآلهة · Pocket Pantheon</title>
+<meta name="claude:search" content="A pixel-art god simulation sandbox game. Sculpt a procedurally generated world, paint biomes, spawn humans, elves, dwarves, orcs, lizardfolk and creatures, and watch kingdoms grow, trade, go to war and fall. Unleash meteors, volcanoes, tornadoes, plagues and other divine powers. A world-box style sandbox playable with touch or mouse.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="view"></canvas>
+  <div id="topbar">
+    <button id="btnMenu" data-tt="Menu" title="Menu">☰</button>
+    <div class="chip"><b id="yearTxt">Year 1</b> <span id="seasonTxt">🌱 Spring</span></div>
+    <div class="chip">👥 <b id="popTxt">0</b> 🏰 <b id="kTxt">0</b></div>
+    <div class="spacer"></div>
+    <div id="speedBox">
+      <button data-speed="0" data-tt="Pause" title="Pause">⏸</button><button data-speed="1" class="on" data-tt="Normal" title="Normal">▶</button><button data-speed="3" data-tt="Fast" title="Fast">⏩</button><button data-speed="8" data-tt="Fastest" title="Fastest">⏭</button>
+    </div>
+    <button id="btnKingdoms" data-tt="Kingdoms" title="Kingdoms">👑</button>
+    <button id="btnHistory" data-tt="History" title="History">📜</button>
+    <button id="btnStats" data-tt="Statistics" title="Statistics">📊</button>
+  </div>
+  <canvas id="minimap"></canvas>
+  <div id="toasts"></div>
+  <div id="panel" class="hidden">
+    <div class="phead"><span id="ptitle"></span><button id="pclose">✕</button></div>
+    <div id="pbody"></div>
+  </div>
+  <div id="hint"></div>
+  <div id="brushBox" class="hidden"><span data-t="Brush">Brush</span><input id="brushSize" type="range" min="0" max="12" value="3"><b id="brushVal">3</b></div>
+  <div id="toolbar">
+    <div id="tabs"></div>
+    <div id="powers"></div>
+  </div>
+  <div id="modal" class="hidden"><div class="mbox"><div id="mbody"></div></div></div>
+  <div id="loading"><div>🌍</div><p data-t="Forging a world…">Forging a world…</p></div>
+</div>
+<script src="js/i18n.js"></script>
+<script>if (LANG === 'ar') { document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; document.querySelector('#loading p').textContent = 'جارٍ صنع العالم…'; }</script>
+<script src="js/data.js"></script>
+<script src="js/world.js"></script>
+<script src="js/units.js"></script>
+<script src="js/civ.js"></script>
+<script src="js/powers.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

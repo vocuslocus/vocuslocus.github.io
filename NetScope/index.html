@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetScope: محلل الواي فاي وفاحص الشبكة</title>
+<meta name="description" content="تطبيق أندرويد لتحليل الواي فاي وفحص الشبكة المحلية وشبكة الجوال">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1d1f21;--mute:#5f6368;--line:#e3e1da;--accent:#1f5f9e;--on:#fff;--warn:#fbf0d5}
+@media (prefers-color-scheme:dark){:root{--bg:#16171a;--card:#1f2125;--ink:#ececea;--mute:#a5a8ad;--line:#33363c;--accent:#8db8e8;--on:#10243a;--warn:#33291a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,"Noto Naskh Arabic",Tahoma,sans-serif}
+main{max-width:960px;margin:auto;padding:48px 20px}
+h1{font-size:44px;margin:0} h2{margin:56px 0 16px} h3{margin:0 0 6px;font-size:18px} p{margin:0 0 12px}
+a{color:var(--accent)}
+.mute{color:var(--mute);font-size:15px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.shots{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+figure{margin:0} img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
+.warn{background:var(--warn);border-radius:12px;padding:16px;margin-top:56px}
+</style>
+</head>
+<body>
+<main>
+<h1>NetScope</h1>
+<p>تطبيق أندرويد لتحليل الواي فاي، وفحص الشبكة المحلية، وأدوات شبكة الجوال.</p>
+<p><strong>قريباً على Google Play</strong><br><span class="mute">لأندرويد 8.0 فما فوق.</span></p>
+<h2>الميزات</h2>
+<div class="grid"><div class="card"><h3>الواي فاي</h3><p class="mute">رسم القنوات للترددات 2.4 و5 و6 GHz، واقتراح القناة الأفضل، وسجل قوة الإشارة.</p></div><div class="card"><h3>أجهزة الشبكة والمنافذ</h3><p class="mute">اكتشاف المتصلين بشبكتك، وفحص المنافذ المفتوحة، وتنبيهك إلى الأجهزة الجديدة.</p></div><div class="card"><h3>شبكة الجوال</h3><p class="mute">قوة الإشارة وبيانات البرج، ومسجّل للرحلات يرصد مواضع الضعف.</p></div><div class="card"><h3>خريطة المنزل</h3><p class="mute">امشِ بمحاذاة الجدران فيُرسم المخطط وتُقاس التغطية، مع اقتراح مكان المقوّي.</p></div><div class="card"><h3>طبيب الشبكة والسرعة</h3><p class="mute">تحديد سبب البطء، وقياس سرعة التنزيل والرفع.</p></div><div class="card"><h3>بلا ذكاء اصطناعي</h3><p class="mute">قواعد وحسابات ثابتة تعمل على هاتفك.</p></div></div>
+<h2>لقطات</h2>
+<div class="shots"><figure><img src="img/channels.png" alt="اختيار القناة الأقل ازدحاماً" loading="lazy"><figcaption class="mute">اختيار القناة الأقل ازدحاماً</figcaption></figure><figure><img src="img/map.png" alt="رسم المنزل بالمشي" loading="lazy"><figcaption class="mute">رسم المنزل بالمشي</figcaption></figure><figure><img src="img/compass.png" alt="بوصلة الإشارة" loading="lazy"><figcaption class="mute">بوصلة الإشارة</figcaption></figure><figure><img src="img/devices.png" alt="أجهزة شبكتك حول الراوتر" loading="lazy"><figcaption class="mute">أجهزة شبكتك حول الراوتر</figcaption></figure></div>
+<p class="mute">اللقطات من محاكٍ ببيانات تجريبية.</p>
+<p class="warn"><strong>تحذير:</strong> استخدم الفحص على الشبكات التي تملكها أو لديك إذن صريح من صاحبها فقط.</p>
+</main>
+</body>
+</html>

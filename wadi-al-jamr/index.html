@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>وادي الجمر</title>
+<meta name="claude:search" content="لعبة عالم مفتوح وبقاء RPG من منظور علوي باللهجة الشامية: حفر تحت الأرض، بناء عالشبكة، زراعة، تربية حيوانات، صيد سمك، صناعة، ووحوش من حكايات الشام. فيها وضع بقاء ووضع بناء حر. Open-world top-down sandbox survival RPG like Minecraft or Terraria, hand-drawn earthy Levantine look, touch and keyboard.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Rakkas&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game" aria-label="ساحة اللعب"></canvas>
+
+<div id="hud" hidden>
+  <div id="stats">
+    <div class="hp"><i id="b-hp"></i><b id="n-hp" dir="ltr"></b></div>
+    <div class="need" id="needs"></div>
+    <div class="xp"><i id="b-xp"></i></div>
+    <p id="quest"></p>
+  </div>
+  <button id="perkBtn" hidden>اختار مهارة</button>
+  <div id="top">
+    <button id="mini" aria-label="افتح الخريطة"><canvas id="mm" width="132" height="132"></canvas></button>
+    <div id="dial"><canvas id="sun" width="176" height="60"></canvas><b id="dayN"></b></div>
+    <nav><button id="k-bag">الشنتة</button><button id="k-craft">الصنعة</button><button id="k-build">العمار</button><button id="k-pause">وقّف</button></nav>
+  </div>
+  <div id="boss" hidden><b></b><div><i></i></div></div>
+  <div id="charm" hidden><b>الضبع ساحرك!</b><span>اكبس بسرعة لتفيق</span><div><i></i></div></div>
+  <div id="placeBar" hidden><div class="row"><span id="pl-n"></span><button id="pl-ok">حطّها قدّامي</button><button id="pl-no" aria-label="إغلاق">×</button></div><div id="strip"></div></div>
+  <button id="act" hidden></button>
+  <div id="pad">
+    <button id="a-atk" aria-label="اضرب"><img alt=""></button>
+    <button id="a-roll">دحرجة</button>
+    <button id="a-sling" aria-label="مقلاع"><img alt=""><small></small></button>
+    <button id="a-torch" aria-label="مشعل"><img alt=""><small></small></button>
+    <button id="a-eat" aria-label="كول"><img alt=""><small></small></button>
+  </div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+
+<section id="title">
+  <div class="inner">
+    <h1>وادي الجمر</h1>
+    <p>انطفى طابون الضيعة، والليل عم يطول. احفر، ازرع، عمّر بيتك، ورجّع الجمرات التلاتة قبل ما الضبع يناديك باسمك.</p>
+    <div class="btns"><button id="t-cont" class="main" hidden>كمّل الحكاية</button><button id="t-new" class="main">حكاية جديدة</button><button id="t-help">كيف بلعب؟</button><button id="t-app">كمّل عالموبايل</button><button id="t-imp">عندي كود حفظ</button></div>
+  </div>
+</section>
+<div id="veil" hidden><div id="panel" role="dialog" aria-modal="true"></div></div>
+
+<script src="js/data.js"></script>
+<script src="js/world.js"></script>
+<script src="js/art.js"></script>
+<script src="js/open.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

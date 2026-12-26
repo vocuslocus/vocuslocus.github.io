@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>حمامة البلد</title>
+<meta name="claude:search" content="An Arabic 3D pigeon flight simulator game. The player flies a pigeon over a sunlit stone city, delivers letters between rooftops, gathers a flock, pecks grain, perches on wires and minarets, and escapes a falcon. Touch joystick or keyboard. Bird simulator, open-world flying game, carrier pigeon.">
+<link rel="stylesheet" href="style.css"></head><body>
+<canvas id="c"></canvas><div id="pops"></div>
+<section id="load"><h1>حمامة البلد</h1><div class="track"><div id="lp"></div></div><p id="lmsg">عم نبني المدينة…</p></section>
+<section id="menu" hidden><div class="col"><div class="foot"><h1>حمامة البلد</h1><div><span>أعلى نتيجة <b id="best">0</b></span><button id="how" class="link">كيف بنلعب؟</button></div></div>
+<div class="go"><button id="post" class="main">مهمات الزاجل<small>وصّل الرسائل واهرب من الصقر</small></button><button id="rush" class="drk">تحدّي الوقت<small>مهمات سريعة وخطر أكتر</small></button><button id="race" class="gld">سباق اليوم<small>مسار جديد كل يوم</small></button><button id="free" class="alt">طيران حر<small>بلا تعب وبلا صقر</small></button></div>
+<div class="seg" id="skins" role="group" aria-label="لون الحمامة"></div><div class="seg" id="times" role="group" aria-label="وقت النهار"></div><div class="two"><div class="seg" id="wx" role="group" aria-label="الطقس"></div><button id="wbtn">خزانة الحمامة <b id="coins">0</b></button></div>
+</div></section>
+<section id="hud" hidden>
+<div class="top"><div class="stat"><b id="score">0</b><span>نقطة</span><em id="mul" hidden></em></div><div class="stat"><b id="flock">0</b><span>بالسرب</span></div><div id="energy"><span>الطاقة</span><div class="track"><div id="bar"></div></div></div>
+<div class="stat" id="clock" hidden><b id="rt">0.0</b><span>ث</span></div></div><div id="goal" hidden></div><button id="pbtn" aria-label="إيقاف مؤقت"><svg viewBox="0 0 24 24"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg></button>
+<button id="vbtn" class="ic" aria-label="تغيير الكاميرا"><svg viewBox="0 0 24 24"><path d="M12 5C6.5 5 2.7 9.3 1.5 12c1.2 2.7 5 7 10.5 7s9.3-4.3 10.5-7C21.3 9.3 17.5 5 12 5zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg></button><button id="cbtn" class="ic" aria-label="وضع التصوير"><svg viewBox="0 0 24 24"><path d="M8.5 4 7 6.500H3.500v13h17v-13H17L15.5 4zM12 16.500a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg></button><button id="again" class="gld" hidden>عيد السباق</button>
+<div id="fx"></div><div id="mapbox"><canvas id="map" width="132" height="132"></canvas><div class="fly"><span><b id="spd">0</b> كم/س</span><span><b id="alt">0</b> م</span></div></div>
+<div id="arrow" hidden><svg id="tip" viewBox="0 0 40 40"><path d="M20 3 34 30 20 24 6 30z"/></svg><span id="dist"></span></div>
+<div id="joy"><div id="knob"></div></div>
+<button class="act" id="flap"><svg viewBox="0 0 48 48"><path d="M5 33C7 17 20 8 43 7c-2 5-5 8-9 10 2 0 4 0 6-.5-3 5-7 7-11 8 2 .5 3 .5 5 .3-4 5-9 6-13 6-5 0-9 1-11 6-3 1-5-1-5-3.8z"/></svg><span id="fl">رفرف</span></button>
+<button class="act" id="brake"><svg viewBox="0 0 48 48"><path d="M21 6h6v18h9L24 37 12 24h9zM9 40h30v4H9z"/></svg><span id="bl">هدّي</span></button>
+<button class="act" id="coo"><svg viewBox="0 0 48 48"><path d="M6 18h8l11-9v30l-11-9H6zM31 16c5 4 5 12 0 16l-2-3c3-3 3-7 0-10zM36 10c9 7 9 21 0 28l-2-3c7-6 7-16 0-22z"/></svg><span>هدّل</span></button>
+<button class="act" id="drop"><svg viewBox="0 0 48 48"><path d="M24 5c7 11 12 17 12 25a12 12 0 0 1-24 0c0-8 5-14 12-25z"/></svg><span>زِت</span></button>
+</section>
+<div id="paper"><b id="lfrom"></b><p id="ltext"></p><span id="lpts"></span></div><div id="toast" role="status"></div>
+<section id="pause" class="ov" hidden><div class="card"><div class="side"><h2>استراحة</h2><button id="res" class="main">كمّل طيران</button><button id="quit" class="alt">القائمة الرئيسية</button>
+<div class="opts"><button id="osnd">الصوت</button><button id="omus">الموسيقى</button><button id="otilt">قيادة بالإمالة</button><button id="ovib">الاهتزاز</button><button id="ohi">جودة عالية</button><button id="oinv">اعكس فوق وتحت</button></div></div>
+<div class="list"><h3>الإنجازات <small>ريش ذهبي: <span id="gold"></span></small></h3><p id="nst"></p><ul id="ach"></ul></div></div></section>
+<section id="ward" hidden><div class="col"><h1>الخزانة</h1><p>كل نقطة بتجمعها بتصير حبّة قمح. عندك <b id="coins2">0</b>.</p><div id="hats"></div><button id="wback" class="main">رجوع</button></div></section>
+<section id="photo" hidden><button id="pback" class="alt">رجوع</button><span>اسحب لتدور، وقرّب بإصبعتين</span><button id="snap" aria-label="التقط صورة"><i></i></button></section><div id="flash"></div>
+<section id="shotbox" class="ov" hidden><div class="card one"><img id="shot" alt="الصورة اللي التقطتها"><p>كبسة طويلة عالصورة لحفظها.</p><button id="sclose" class="main">تمام</button></div></section>
+<section id="over" class="ov" hidden><div class="card one mid"><h2 id="ot"></h2><strong id="os"></strong><p id="oi"></p><div class="go"><button id="oagain" class="main">كمان مرة</button><button id="oquit" class="alt">القائمة الرئيسية</button></div></div></section>
+<section id="help" class="ov" hidden><div class="card one"><h2>كيف بنلعب؟</h2><dl>
+<dt>العصا عاليسار</dt><dd>يمين وشمال للّف، لفوق بتعلى، لتحت بتنقضّ وبتسرّع.</dd><dt>رفرف</dt><dd>كبسة طويلة لتعلى وتسرّع. وإنت عالأرض: بتطير.</dd><dt>هدّي</dt><dd>بتخفّف وبتنزل شوي شوي لتحطّ على سطح أو سلك. وإنت حاطط: بتنقر القمح.</dd><dt>هدّل</dt><dd>بتنادي الحمام القريب ليطير معك.</dd><dt>زِت</dt><dd>جرّبها فوق سيارة نظيفة.</dd></dl>
+<p>كبستين عاليمين من الشاشة: قلبة بالهوا. <b>حلقة خضرا</b> بتقوّيك، <b>حلقة حمرا</b> بتخرّب عليك، والصندوق حظك. القلبة بتفاديك البندورة. للعش: ادخل «طيران حر» والحق السهم. حطّ على سقف تاكسي أو عالمنطاد. وورق الشجر اللي بيلفّ لفوق هوا سخن بيرفعك.</p><p class="pc">عالكمبيوتر: الأسهم، المسافة للرفرفة، Shift للتهدئة، E للهديل، Q للزتّ، R للقلبة، C للكاميرا.</p><button id="hok" class="main">يلا نطير</button></div></section>
+<script type="module" src="js/main.js"></script></body></html>

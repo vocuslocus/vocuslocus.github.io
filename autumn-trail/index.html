@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>درب الخريف</title>
+<meta name="claude:search" content="لعبة منصات ثنائية الأبعاد للموبايل (2D platformer) بأزرار لمس: يسار ويمين وقفز مزدوج. ثعلب يعبر 50 مرحلة في خمسة عوالم مرسومة يدويًا: غابة خريفية وثلج وكهوف بلور ومعابد رملية ومدينة نجوم. نجوم وبلوط وتحدٍّ يومي وثعالب تُفتح وطيف لأسرع محاولة. Touch jump-and-run game in the spirit of classic side-scrollers.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Playpen Sans Arabic";font-weight:500 800;font-display:swap;src:url(fonts/playpen-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FEFC}
+@font-face{font-family:"Playpen Sans Arabic";font-weight:500 800;font-display:swap;src:url(fonts/playpen-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F,U+2212}
+:root{color-scheme:light;--ink:#3a1a1c;--paper:#fff1d6;--gold:#f2a93b;--teal:#0f7c7a;--soil:#4a1f24}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:var(--soil);color:var(--ink);font:500 16px/1.5 "Playpen Sans Arabic","Segoe UI",Tahoma,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;font-weight:700;color:var(--ink);background:var(--paper);border:3px solid var(--ink);cursor:pointer;touch-action:none;padding:0}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+[hidden]{display:none!important}
+
+header{position:fixed;inset:10px 12px auto;display:flex;gap:8px;align-items:center;z-index:2}
+header p{margin:0;height:46px;display:flex;align-items:center;gap:7px;padding:0 14px;background:var(--paper);border:3px solid var(--ink);border-radius:22px 17px 24px 16px;font-weight:700;white-space:nowrap}
+header p b{font-size:20px;font-weight:800;min-width:1.4em;text-align:center}
+header p svg{width:22px;height:22px;stroke-width:2}
+header i{flex:1}
+#stageBox{background:var(--paper);border:2.5px solid var(--ink);border-radius:13px 10px 14px 9px;padding:0 9px;font-size:14px;font-weight:700;margin-inline-end:3px}
+header button{width:46px;height:46px;display:grid;place-items:center;border-radius:17px 22px 16px 23px}
+header button svg{width:24px;height:24px}
+header button:active{background:var(--gold)}
+
+.pad{position:fixed;bottom:var(--padb,20px);display:flex;gap:12px;z-index:2;direction:ltr}
+#dirs{left:16px}#jumpBox{right:16px}
+.pad button{width:var(--bw,84px);height:var(--bw,84px);display:grid;place-items:center;border-width:4px;box-shadow:0 6px 0 var(--ink)}
+.pad button svg{width:46%;height:46%;stroke-width:3.4}
+#L{border-radius:34px 26px 30px 38px}#R{border-radius:26px 36px 38px 28px}
+#J{width:calc(var(--bw,84px)*1.24);height:calc(var(--bw,84px)*1.24);border-radius:52% 48% 50% 50%/48% 52% 48% 52%;background:var(--gold);align-content:center;font-size:15px;line-height:1.2}
+.pad .on{transform:translateY(5px);box-shadow:0 1px 0 var(--ink);background:#ffd98a}
+.flat .pad button{opacity:.86}
+
+.card{position:fixed;z-index:3;inset:auto 0;top:var(--cardt,14%);display:grid;justify-items:center;text-align:center;padding:0 16px;pointer-events:none}
+.card>div{pointer-events:auto;background:var(--paper);border:4px solid var(--ink);border-radius:30px 22px 34px 24px/24px 32px 22px 30px;padding:16px 20px 20px;width:min(360px,100%);box-shadow:0 8px 0 var(--ink)}
+h1,h2{margin:0;font-size:clamp(30px,8.6vw,42px);line-height:1.25;font-weight:800}
+.card p{margin:4px 0 12px}
+.card nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.card nav button{min-height:50px;padding:0 20px;border-radius:24px 18px 26px 19px;font-size:17px;flex:1 1 auto}
+#go,#play,#resume{background:var(--teal);color:#fff}#play,#resume{flex-basis:100%;font-size:20px;min-height:58px}
+#sum{display:flex;justify-content:center;gap:18px;font-weight:800;font-size:18px;margin:2px 0 12px}#sum span{display:flex;align-items:center;gap:6px;direction:ltr}#sum svg{width:22px;height:22px;stroke-width:2}
+#dayNote{font-size:14px;margin:10px 0 0}
+.st{fill:#e7d3ae;stroke:var(--ink);stroke-width:1.8}.st.got{fill:#ffc22e}
+#stars{list-style:none;margin:8px 0 6px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:14px;font-weight:700}#stars:empty{display:none}
+#stars li{display:grid;justify-items:center;gap:2px}#stars .st{width:58px;height:58px;stroke-width:1.4}
+@media(prefers-reduced-motion:no-preference){#stars .got{animation:pop .35s calc(var(--n)*.22s + .1s) backwards cubic-bezier(.3,1.7,.5,1)}}
+@keyframes pop{from{transform:scale(0) rotate(-40deg)}}
+.panel{position:fixed;inset:0;z-index:4;overflow-y:auto;touch-action:pan-y;padding:12px 16px 28px;background:#f3b46c}
+.panel>*{max-width:760px;margin-inline:auto}
+.top{display:flex;align-items:center;gap:10px}.top h2{font-size:21px;background:var(--paper);border:3px solid var(--ink);border-radius:18px 24px 17px 26px;padding:4px 16px}.top .pill{margin-inline-start:auto}.top button,.worlds button{width:48px;height:48px;display:grid;place-items:center;border-radius:17px 22px 16px 23px;flex:none}.top svg,.worlds button svg{width:24px;height:24px}
+.pill{display:flex;align-items:center;gap:6px;background:var(--paper);border:3px solid var(--ink);border-radius:22px 17px 24px 16px;height:46px;padding:0 13px;font-weight:800;font-size:18px;direction:ltr}.pill svg{width:21px;height:21px;stroke-width:2}
+.worlds{display:flex;align-items:center;gap:10px;margin-block:14px 10px}.worlds h2{flex:1;text-align:center;font-size:25px;background:var(--paper);border:3px solid var(--ink);border-radius:18px 24px 17px 26px;padding:4px 8px}
+button:disabled{cursor:default}.worlds button:disabled{opacity:.4}
+#nodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 16px;padding:14px 0 10px;justify-items:center}
+#nodes button{width:min(96px,100%);height:88px;display:grid;place-content:center;justify-items:center;border-width:4px;border-radius:38% 44% 40% 46%/46% 40% 46% 40%;background:var(--paper);box-shadow:0 6px 0 var(--ink);touch-action:pan-y}
+#nodes button:nth-child(3n+2){transform:translateY(16px)}#nodes button:last-child{grid-column:2;width:132px;transform:translateY(16px)}
+#nodes b{font-size:27px;font-weight:800;line-height:1.15}#nodes span{display:flex;direction:ltr}#nodes .st{width:21px;height:21px}
+#nodes .now{background:var(--gold)}#nodes .boss:not(:disabled){background:#e2563f;color:#fff}#nodes .boss .st{stroke:var(--ink)}#nodes button:disabled{background:#cdb79a;color:#6b4a42}.lock{width:30px;height:30px}
+#wGift{text-align:center;font-weight:700;color:var(--paper);background:var(--ink);border-radius:20px 16px 22px 15px;padding:8px 16px;margin:34px auto 0;max-width:30em}#wGift:empty{display:none}
+#skins{list-style:none;padding:0;margin:16px auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:12px}
+#skins li{background:var(--paper);border:3px solid var(--ink);border-radius:24px 18px 26px 19px;padding:8px 8px 12px;display:grid;justify-items:center;gap:6px}#skins li.on{background:#ffd98a}
+#skins canvas{position:static;width:90px;height:78px}#skins button{min-height:44px;width:100%;border-radius:18px 14px 20px 15px;font-size:15px;background:var(--gold);touch-action:pan-y}#skins button:disabled{background:#ead9b8}
+#vib{display:block;min-height:48px;padding:0 20px;border-radius:20px 16px 22px 15px}
+#timer{position:fixed;z-index:2;top:64px;right:16px;display:flex;align-items:center;gap:5px}#timer .st{width:20px;height:20px}#timer i{width:104px;height:11px;border:2.5px solid var(--ink);border-radius:8px;background:var(--paper);overflow:hidden}#timer i b{display:block;height:100%;background:#ffc22e;transform-origin:right}#timer.out .st{fill:#e7d3ae}
+body:not([data-mode=play]) :is(#timer,#say){display:none}body[data-mode=home] #scoreBox{display:none}body:not([data-mode=play]) :is(#again,#menu){display:none}body[data-mode=pause] #timer{display:flex}
+.flat .card{top:8px}.flat .card>div{padding:8px 20px 12px;width:min(440px,56vw)}.flat :is(h1,.worlds h2){font-size:25px}.flat .card p{margin:0 0 6px}.flat #play{flex-basis:auto;font-size:17px;min-height:50px}.flat #sum{margin:0 0 6px}.flat #stars .st{width:40px;height:40px}.flat #dayNote{margin-top:6px}
+.flat #nodes{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 12px;padding-top:4px}.flat #nodes button{height:76px;transform:none}.flat #nodes button:nth-child(even){transform:translateY(10px)}.flat #nodes button:last-child{transform:translateY(10px);grid-column:auto;width:min(96px,100%)}.flat .worlds{margin-block:8px 4px}.flat #wGift{margin-top:18px}
+#say{position:fixed;z-index:2;top:104px;inset-inline:16px;text-align:center;font-weight:700;font-size:18px;pointer-events:none;opacity:0;transition:opacity .15s}
+#say span{background:var(--ink);color:var(--paper);padding:6px 16px;border-radius:18px 14px 20px 13px}
+#say.on{opacity:1}
+</style>
+</head>
+<body data-mode="home">
+<canvas id="c" aria-label="ساحة اللعب"></canvas>
+<header>
+  <p id="scoreBox" aria-label="النقاط"><svg viewBox="0 0 24 24"><path d="M5 10c0 6 4 10 7 12 3-2 7-6 7-12z" fill="#f2a93b"/><path d="M3 10c0-5 5-6 9-6s9 1 9 6z" fill="#8a4a2a"/><path d="M12 4V1"/></svg><b id="score">0</b></p>
+  <i></i>
+  <button id="mute" aria-label="كتم الصوت" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l6 5V4L8 9z" fill="currentColor"/><g id="waves"><path d="M17.5 9c1.4 1.8 1.4 4.200 0 6"/></g><g id="cross" style="display:none"><path d="M17.500 9.500l5 5M22.500 9.500l-5 5"/></g></svg></button>
+  <button id="again" aria-label="إعادة المرحلة"><svg viewBox="0 0 24 24"><path d="M19.500 13a7.600 7.600 0 1 1-2.300-6.500L20 9"/><path d="M20.500 3.500V9H15"/></svg></button>
+  <button id="menu" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+</header>
+<div id="say" role="status"><span></span></div>
+<div class="pad" id="dirs">
+  <button id="L" aria-label="يسار"><svg viewBox="0 0 24 24"><path d="M20 12H4M11 4.500L3.800 12l7.400 7.500"/></svg></button>
+  <button id="R" aria-label="يمين"><svg viewBox="0 0 24 24"><path d="M4 12h16M13 4.500l7.200 7.500-7.400 7.500"/></svg></button>
+</div>
+<div class="pad" id="jumpBox">
+  <button id="J" aria-label="قفز، واضغط مرة ثانية في الهواء لقفزة مزدوجة"><svg viewBox="0 0 24 24"><path d="M4.500 12L12 4.500l7.500 7.500M4.500 20L12 12.500l7.500 7.500"/></svg>قفز ×2</button>
+</div>
+<div id="timer"><span id="stageBox">المرحلة <b id="stage">1</b></span><svg class="st got" viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.6 1.2 6.7L12 17.7l-5.9 3.2 1.2-6.7L2.5 9.6l6.6-.9z"/></svg><i><b id="bar"></b></i></div>
+<section id="home" class="card"><div>
+  <h1>درب الخريف</h1>
+  <div id="sum"><span><svg class="st got" viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.6 1.2 6.7L12 17.7l-5.9 3.2 1.2-6.7L2.5 9.6l6.6-.9z"/></svg><b id="sumStars"></b></span><span><svg viewBox="0 0 24 24"><path d="M5 10c0 6 4 10 7 12 3-2 7-6 7-12z" fill="#f2a93b"/><path d="M3 10c0-5 5-6 9-6s9 1 9 6z" fill="#8a4a2a"/><path d="M12 4V1"/></svg><b id="sumAcorn"></b></span></div>
+  <nav><button id="play">ابدأ</button><button id="toMap">المراحل</button><button id="toShop">الثعالب</button><button id="daily">تحدي اليوم</button></nav>
+  <p id="dayNote"></p>
+</div></section>
+<section id="card" class="card" hidden><div>
+  <h2 id="ct"></h2><ul id="stars"></ul><p id="cp"></p>
+  <nav><button id="go"></button><button id="redo"></button><button id="cardMap">المراحل</button></nav>
+</div></section>
+<section id="pause" class="card" hidden><div>
+  <h2>استراحة</h2>
+  <nav><button id="resume">تابع اللعب</button><button id="pAgain">أعد المرحلة</button><button id="pMap">المراحل</button><button id="pHome">الرئيسية</button><button id="pSound"></button><button id="pVib"></button></nav>
+</div></section>
+<section id="map" class="panel" hidden>
+  <div class="top"><button class="back" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 12h16M13 4.5l7.2 7.5-7.4 7.5"/></svg></button><h2>المراحل</h2><span class="pill"><svg class="st got" viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.6 1.2 6.7L12 17.7l-5.9 3.2 1.2-6.7L2.5 9.6l6.6-.9z"/></svg><b id="wStars"></b></span></div>
+  <div class="worlds"><button id="wPrev" aria-label="العالم السابق"><svg viewBox="0 0 24 24"><path d="M9 4.5l7 7.500-7 7.500"/></svg></button><h2 id="wName"></h2><button id="wNext" aria-label="العالم التالي"><svg viewBox="0 0 24 24"><path d="M15 4.500L8 12l7 7.500"/></svg></button></div>
+  <div id="nodes"></div><p id="wGift"></p>
+</section>
+<section id="shop" class="panel" hidden>
+  <div class="top"><button class="back" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 12h16M13 4.5l7.2 7.5-7.4 7.5"/></svg></button><h2>الثعالب</h2><span class="pill"><svg viewBox="0 0 24 24"><path d="M5 10c0 6 4 10 7 12 3-2 7-6 7-12z" fill="#f2a93b"/><path d="M3 10c0-5 5-6 9-6s9 1 9 6z" fill="#8a4a2a"/><path d="M12 4V1"/></svg><b id="purse"></b></span></div>
+  <ul id="skins"></ul><button id="vib"></button>
+</section>
+<script src="js/levels.js"></script>
+<script src="js/art.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

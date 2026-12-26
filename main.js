@@ -15,7 +15,7 @@ document.querySelectorAll('video').forEach(v => {
 // Lists any other public repo that has a live GitHub Pages site.
 (async () => {
   const user = 'vocuslocus', own = user + '.github.io';
-  const have = new Set([own, ...[...document.querySelectorAll('[data-r]')].map(e => e.dataset.r)]);
+  const have = new Set([own, 'velnova-privacy', ...[...document.querySelectorAll('[data-r]')].map(e => e.dataset.r)]);
   const res = await fetch(`https://api.github.com/users/${user}/repos?per_page=100&sort=created`);
   if (!res.ok) return;
   const repos = (await res.json()).filter(r => r.has_pages && !r.fork && !r.archived && !have.has(r.name));

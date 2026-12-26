@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#cfe8f3">
+<title>VoxSprite · محرّر الفوكسل</title>
+<meta name="description" content="محرّر مجسمات فوكسل ثلاثية الأبعاد لأندرويد لصنّاع الألعاب: ارسم مكعبات، حرّك إطارات، وصدّر OBJ و GLB و PNG.">
+<meta name="claude:search" content="A showcase page for VoxSprite, an Android voxel sprite editor for game developers. Visitors spin and play animated voxel models (hero, slime, coin, chest, campfire, potion, tree, mushroom, crystals, cottage) in 3D. Arabic page with a sunny sky look, similar to a MagicaVoxel-style editor landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band top">
+  <b class="logo"><span class="cube"></span>VoxSprite</b>
+</header>
+
+<main>
+<section class="band hero">
+  <div class="copy">
+    <h1>ابنِ شخصيات ألعابك مكعّب مكعّب</h1>
+    <p>VoxSprite محرّر فوكسل ثلاثي الأبعاد لأندرويد. ارسم بإصبعك، حرّك الإطارات، وصدّر مباشرة للعبتك بصيغ OBJ و GLB أو ورقة سبرايت PNG.</p>
+    <div class="row">
+      <strong class="soon">قريباً على Google Play</strong>
+      <span class="note">لأندرويد 8 وأحدث</span>
+    </div>
+  </div>
+  <div class="stage">
+    <canvas id="view" aria-label="معاينة ثلاثية الأبعاد"></canvas>
+    <div id="loading">عم يحمّل…</div>
+    <div class="hud">
+      <div><b id="mName">البطل</b><span id="mInfo"></span></div>
+      <div class="ctl">
+        <button id="play" aria-label="تشغيل/إيقاف">⏸</button>
+        <button id="spin" class="on" aria-label="دوران">⟳</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band shelf">
+  <h2>عشر نماذج جاهزة تبدأ منها</h2>
+  <p class="sub">اضغط على أي نموذج لتشوفه فوق. اسحب لتدوّره. هي نفس الملفات يلي بيصدّرها التطبيق (GLB).</p>
+  <div id="cards" class="cards"></div>
+</section>
+
+<section class="band feats">
+  <h2>شو فيك تعمل</h2>
+  <div class="grid" id="feats"></div>
+</section>
+
+<section class="band install">
+  <h2>قريباً على Google Play</h2>
+  <p>عم نجهّز VoxSprite لينزل على المتجر. لهلق جرّب النماذج فوق ولفّها بإيدك.</p>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

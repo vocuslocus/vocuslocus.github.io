@@ -57,14 +57,14 @@ dt,dd,.race b{font-size:16px}dt{font-weight:600}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.600vw,22px);align-items:center;padding:0}
 .trio>.phone{position:static;width:auto}.trio .mid{margin-inline:-6%}
 
-.games{padding-top:clamp(56px,7vw,100px)}.games h2{margin-bottom:clamp(20px,2.500vw,32px)}
+.games{padding-top:clamp(56px,7vw,100px)}.games .when{margin:6px 0 clamp(20px,2.500vw,32px);color:var(--mute)}
 .games ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,3vw,40px) clamp(14px,1.800vw,24px)}
 .games a{display:block;text-decoration:none}.games img{aspect-ratio:4/3;object-fit:cover;border-radius:12px;transition:transform .2s}
 .games a:hover img{transform:translateY(-4px)}.games a:focus-visible{border-radius:12px}
 h3{font:700 20px/1.4 Alexandria,Tahoma,sans-serif}.games h3{margin:14px 0 2px}.games a:hover h3{color:var(--red)}.games p{font-size:16px;line-height:1.6;color:var(--mute)}
 .tools{padding-block:clamp(24px,3vw,40px)}.tools .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;width:min(1392px,100% - 48px)}
 .tools article{border-radius:20px;padding:clamp(22px,3.600vw,52px);display:grid;gap:clamp(28px,3.500vw,48px);align-content:space-between;background:#f3dccb}
-.tools article+article{background:#dfe3e8}.tools .txt{gap:16px}.tools .trio{padding:0 4%}
+.tools .vel{grid-column:1/-1;grid-template-columns:5fr 7fr;align-items:center;background:#cfe5e1}.tools article:last-child{background:#dfe3e8}.tools .txt{gap:16px}.tools .trio{padding:0 4%}
 
 .more{padding-block:clamp(56px,7vw,96px)}.more h2{margin-bottom:20px}
 .more ul{border-top:1px solid var(--line)}
@@ -96,7 +96,7 @@ footer p{flex-basis:100%;font-size:14px;color:#c9c6cf;border-top:1px solid #ffff
 
 @media(max-width:900px){
  .work .wrap,.warsha .wrap{grid-template-columns:minmax(0,1fr)}.warsha .art{order:0}.say .wrap{grid-template-columns:minmax(0,1fr)}
- .txt{max-width:640px}.games ul{grid-template-columns:repeat(2,minmax(0,1fr))}.tools .wrap{grid-template-columns:minmax(0,1fr)}
+ .txt{max-width:640px}.games ul{grid-template-columns:repeat(2,minmax(0,1fr))}.tools .wrap,.tools .vel{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:600px){
  .two{grid-template-columns:minmax(0,1fr)}

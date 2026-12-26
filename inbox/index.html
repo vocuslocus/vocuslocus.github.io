@@ -11,7 +11,7 @@
 <script src="../api.js"></script>
 <script>
 {
-  const s = document.getElementById('s'), l = document.getElementById('l'), about = { site: 'الموقع كله', wadi: 'وادي الجمر', warsha: 'ورشة السما', hamama: 'حمامة البلد', saqr: 'محاكي الصقر', boto: 'بوتو', haddha: 'هدّها', autumn: 'درب الخريف', alam: 'عالم الآلهة', mersal: 'مرسال', voxsprite: 'VoxSprite', netscope: 'NetScope' };
+  const s = document.getElementById('s'), l = document.getElementById('l'), about = { site: 'الموقع كله', wadi: 'وادي الجمر', warsha: 'ورشة السما', hamama: 'حمامة البلد', saqr: 'محاكي الصقر', boto: 'بوتو', haddha: 'هدّها', autumn: 'درب الخريف', alam: 'عالم الآلهة', mersal: 'مرسال', velnova: 'فيلنوفا', voxsprite: 'VoxSprite', netscope: 'NetScope' };
   const el = (t, x, c) => { const e = document.createElement(t); e.textContent = x || ''; if (c) e.className = c; return e; };
   const count = () => { s.textContent = l.children.length ? 'عدد الملاحظات: ' + l.children.length : 'ما في ملاحظات لسا.'; };
   const KEY = 'site.inbox', store = { get: () => { try { return localStorage.getItem(KEY); } catch { } }, set: v => { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch { } } };

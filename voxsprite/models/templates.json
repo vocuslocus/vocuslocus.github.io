@@ -1,0 +1,12 @@
+[
+  {"file":"hero.glb","name":"Hero","blurb":"Blocky adventurer with a 4-frame walk cycle","category":"Characters","frames":4,"fps":6,"size":"16×22×14","voxels":752},
+  {"file":"slime.glb","name":"Slime","blurb":"Bouncy blob with squash & stretch","category":"Characters","frames":4,"fps":8,"size":"16×13×16","voxels":557},
+  {"file":"spinning-coin.glb","name":"Spinning coin","blurb":"6-frame loop, metallic gold","category":"Items","frames":6,"fps":10,"size":"12×12×12","voxels":160},
+  {"file":"treasure-chest.glb","name":"Treasure chest","blurb":"Lid opens over glowing loot","category":"Items","frames":3,"fps":4,"size":"14×14×14","voxels":792},
+  {"file":"campfire.glb","name":"Campfire","blurb":"Crossed logs with a 3-frame glowing flame","category":"Props","frames":3,"fps":6,"size":"12×13×12","voxels":211},
+  {"file":"potion.glb","name":"Potion","blurb":"Glass flask with rising bubbles","category":"Items","frames":3,"fps":5,"size":"12×16×12","voxels":484},
+  {"file":"tree.glb","name":"Tree","blurb":"Leafy tree with apples on a grass tile","category":"Scenery","frames":1,"fps":8,"size":"16×20×16","voxels":786},
+  {"file":"mushroom.glb","name":"Mushroom","blurb":"Spotted toadstool","category":"Scenery","frames":1,"fps":8,"size":"14×14×14","voxels":592},
+  {"file":"crystal-cluster.glb","name":"Crystal cluster","blurb":"Faceted amethyst on rock","category":"Scenery","frames":1,"fps":8,"size":"14×16×14","voxels":465},
+  {"file":"cottage.glb","name":"Cottage","blurb":"Timber house with lit windows","category":"Scenery","frames":1,"fps":8,"size":"20×18×20","voxels":1734}
+]

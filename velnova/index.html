@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فيلنوفا: متصفح أندرويد يحجب الإعلانات</title>
+<meta name="description" content="متصفح هادي لأندرويد، بيحجب الإعلانات والتتبّع، مع تبويبات خاصة ووضع قراءة ووضع Tor.">
+<meta property="og:title" content="فيلنوفا: متصفح أندرويد يحجب الإعلانات">
+<meta property="og:description" content="بيحجب الإعلانات والتتبّع، وبياناتك بتضل على تلفونك.">
+<meta property="og:image" content="https://vocuslocus.github.io/velnova/og.jpg">
+<meta name="theme-color" content="#0f5c58">
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:Plex;font-display:swap;src:url(/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2);unicode-range:U+600-6FF,U+FB50-FEFF,U+200C-200F}
+@font-face{font-family:Plex;font-display:swap;src:url(/fonts/ibm-plex-sans-arabic-latin-400-normal.woff2);unicode-range:U+0-FF,U+2000-200B,U+2010-206F}
+@font-face{font-family:Plex;font-weight:600;font-display:swap;src:url(/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2);unicode-range:U+600-6FF,U+FB50-FEFF,U+200C-200F}
+@font-face{font-family:Plex;font-weight:600;font-display:swap;src:url(/fonts/ibm-plex-sans-arabic-latin-600-normal.woff2);unicode-range:U+0-FF,U+2000-200B,U+2010-206F}
+:root{color-scheme:light;--deep:#0f5c58;--foam:#f3f0e4;--ink:#15211f;--mute:#4c5c57}
+*{box-sizing:border-box;min-width:0}body{margin:0;font:18px/1.75 Plex,Tahoma,sans-serif;color:var(--ink);background:var(--foam);overflow-x:clip}
+h1,h2,p,dl,dd{margin:0}img{display:block;width:100%;height:auto}a{color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
+.w{width:min(1120px,100% - 40px);margin-inline:auto}
+.hero{background:var(--deep);color:var(--foam);padding-bottom:clamp(110px,16vw,210px)}
+.hero .w{display:grid;grid-template-columns:6fr 5fr;gap:clamp(32px,6vw,88px);align-items:center;padding-top:28px}
+.home{grid-column:1/-1;justify-self:start;padding:8px 0;font-size:16px}
+.name{display:flex;align-items:center;gap:14px;font-weight:600;font-size:22px}.name img{width:56px}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.35;font-weight:600;margin:20px 0 14px;text-wrap:balance}
+.hero p{max-width:34em;color:#dfe9e2}.soon{display:block;margin-top:26px;font-size:21px;color:#f2b56b}
+.ph{border:7px solid #0b1614;border-radius:34px;overflow:hidden;background:#0b1614}.ph img{border-radius:27px}
+.hero .ph{width:min(290px,76vw);justify-self:center;margin-bottom:calc(-1*clamp(70px,10vw,130px));position:relative;z-index:1}
+.wave{display:block;width:100%;height:clamp(50px,9vw,130px);margin-top:calc(-1*clamp(50px,9vw,130px) + 1px)}
+.list{padding-block:clamp(56px,8vw,110px)}h2{font-size:clamp(26px,3vw,38px);line-height:1.4;font-weight:600;margin-bottom:20px}
+dl div{display:grid;grid-template-columns:3fr 8fr;gap:8px 32px;padding:20px 0;border-top:1px solid #15211f2b}dt{font-weight:600;font-size:20px}dd{color:var(--mute);max-width:46em}
+.shots{background:#cfe5e1;padding-block:clamp(48px,7vw,90px)}.shots .w{display:grid;grid-template-columns:repeat(3,minmax(0,270px));justify-content:center;gap:clamp(16px,4vw,56px)}
+.end{padding-block:clamp(48px,6vw,80px)}.end p{max-width:44em;color:var(--mute)}.end nav{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:20px}.end nav a{padding:10px 0;font-weight:600}
+@media(max-width:760px){body{font-size:17px}.hero .w{grid-template-columns:minmax(0,1fr)}dl div{grid-template-columns:minmax(0,1fr)}
+ .shots .w{display:flex;justify-content:start;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding-inline:20px}.shots .ph{flex:0 0 220px;scroll-snap-align:center}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="w">
+  <a class="home" href="/">كل المشاريع</a>
+  <div><div class="name"><img src="icon.png" width="192" height="192" alt="">فيلنوفا</div>
+    <h1>تصفّح بهدوء، بلا إعلانات ولا تتبّع</h1>
+    <p>متصفح لأندرويد بيحجب الإعلانات والمتعقّبات بالمواقع، وبياناتك بتضل على تلفونك. بلا حسابات.</p>
+    <strong class="soon">قريباً على Google Play</strong></div>
+  <div class="ph"><img src="home.webp" width="720" height="1340" alt="الصفحة الرئيسية بفيلنوفا"></div>
+</div></header>
+<svg class="wave" viewBox="0 0 1200 130" preserveAspectRatio="none" aria-hidden="true"><path fill="#f3f0e4" d="M0 70C220-10 420 10 640 62s380 70 560-10v78H0z"/></svg>
+<main>
+<section class="list"><div class="w"><h2>شو فيه</h2><dl>
+  <div><dt>حجب الإعلانات</dt><dd>بيوقّف الإعلانات والمتعقّبات والنوافذ المنبثقة، والقائمة بتتحدّث كل أسبوع.</dd></div>
+  <div><dt>تبويبات خاصة</dt><dd>كوكيز منفصلة بتنمحى لما تسكّر آخر تبويب.</dd></div>
+  <div><dt>وضع Tor</dt><dd>بيمرّر الصفحات عبر شبكة Tor من جوا المتصفح. خصوصيته مو بمستوى متصفح Tor الرسمي.</dd></div>
+  <div><dt>قراءة واستماع</dt><dd>بيطلّع المقال لحاله بصفحة نضيفة، وفيك تسمعه.</dd></div>
+  <div><dt>إخفاء أي عنصر</dt><dd>شي مزعج بالصفحة؟ بتلمسه وبيختفي.</dd></div>
+  <div><dt>قفل ومسح</dt><dd>قفل بالبصمة، ومسح كل شي لما تطلع من التطبيق.</dd></div>
+</dl></div></section>
+<section class="shots" aria-label="لقطات من التطبيق"><div class="w">
+  <div class="ph"><img loading="lazy" src="menu.webp" width="720" height="1340" alt="قائمة فيلنوفا"></div>
+  <div class="ph"><img loading="lazy" src="dark.webp" width="720" height="1340" alt="المظهر الداكن"></div>
+  <div class="ph"><img loading="lazy" src="settings.webp" width="720" height="1340" alt="الإعدادات"></div>
+</div></section>
+</main>
+<footer class="end"><div class="w"><p>عربي وفرنسي وإنكليزي، للتلفون والتابلت. الإعلانات يلي بيعرضها الموقع من سيرفراته نفسها، متل YouTube، ممكن تضل تطلع. التطبيق مستقل عن مشروع Tor.</p>
+  <nav aria-label="روابط"><a href="/">كل المشاريع</a><a href="/velnova-privacy/">سياسة الخصوصية</a><a href="/#feedback">ابعت ملاحظة</a></nav></div></footer>
+</body>
+</html>
