@@ -16,7 +16,7 @@ create table site.challenges (
 create index on site.challenges (created_at);
 create table site.feedback (
   id uuid primary key default gen_random_uuid(),
-  about text not null check (about in ('site','wadi','warsha','mersal')),
+  about text not null check (about ~ '^[a-z0-9-]{1,40}$'),
   body text not null check (char_length(body) between 3 and 3000),
   name text check (char_length(name) <= 60),
   contact text check (char_length(contact) <= 120),
@@ -54,7 +54,7 @@ returns jsonb language plpgsql security definer set search_path = '' as $$
 declare w text := site.who(); b text := trim(coalesce(p_body, '')); ok boolean;
 begin
   if char_length(b) not between 3 and 3000 or char_length(p_name) > 60 or char_length(p_contact) > 120
-    or p_about is null or p_about not in ('site','wadi','warsha','mersal') then return '{"error":"bad_input"}'; end if;
+    or p_about is null or p_about !~ '^[a-z0-9-]{1,40}$' then return '{"error":"bad_input"}'; end if;
   -- Single use: a wrong answer burns the challenge too. Not tied to the address, which can change on a phone.
   delete from site.challenges where id = p_id and created_at > now() - interval '30 minutes' returning answer = p_answer into ok;
   if ok is not true then return '{"error":"robot"}'; end if;

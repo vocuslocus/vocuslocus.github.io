@@ -11,7 +11,7 @@
 <script src="../api.js"></script>
 <script>
 {
-  const s = document.getElementById('s'), l = document.getElementById('l'), about = { site: 'الموقع كله', wadi: 'وادي الجمر', warsha: 'ورشة السما', mersal: 'مرسال' };
+  const s = document.getElementById('s'), l = document.getElementById('l'), about = { site: 'الموقع كله', wadi: 'وادي الجمر', warsha: 'ورشة السما', hamama: 'حمامة البلد', saqr: 'محاكي الصقر', boto: 'بوتو', haddha: 'هدّها', autumn: 'درب الخريف', alam: 'عالم الآلهة', mersal: 'مرسال', voxsprite: 'VoxSprite', netscope: 'NetScope' };
   const el = (t, x, c) => { const e = document.createElement(t); e.textContent = x || ''; if (c) e.className = c; return e; };
   const count = () => { s.textContent = l.children.length ? 'عدد الملاحظات: ' + l.children.length : 'ما في ملاحظات لسا.'; };
   const KEY = 'site.inbox', store = { get: () => { try { return localStorage.getItem(KEY); } catch { } }, set: v => { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch { } } };
@@ -26,7 +26,7 @@
       store.set(t); f.hidden = true; out.hidden = false;
       for (const m of r.list) {
         const li = el('li'), b = el('button', 'امسح');
-        li.append(el('p', about[m.about] + '، ' + new Date(m.created_at).toLocaleString('ar-SY', { dateStyle: 'medium', timeStyle: 'short' }), 'meta'), el('p', m.body, 'body'));
+        li.append(el('p', (about[m.about] || m.about) + '، ' + new Date(m.created_at).toLocaleString('ar-SY', { dateStyle: 'medium', timeStyle: 'short' }), 'meta'), el('p', m.body, 'body'));
         if (m.name || m.contact) li.append(el('p', [m.name, m.contact].filter(Boolean).join(' | '), 'from'));
         b.onclick = async () => {
           if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'متأكد؟ امسح'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'امسح'; }, 4000); return; }
