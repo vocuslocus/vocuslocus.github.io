@@ -64,7 +64,7 @@ dt,dd,.race b{font-size:16px}dt{font-weight:600}
 h3{font:700 20px/1.4 Alexandria,Tahoma,sans-serif}.games h3{margin:14px 0 2px}.games a:hover h3{color:var(--red)}.games p{font-size:16px;line-height:1.6;color:var(--mute)}
 .tools{padding-block:clamp(24px,3vw,40px)}.tools .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;width:min(1392px,100% - 48px)}
 .tools article{border-radius:20px;padding:clamp(22px,3.600vw,52px);display:grid;gap:clamp(28px,3.500vw,48px);align-content:space-between;background:#f3dccb}
-.tools .vel{grid-column:1/-1;grid-template-columns:5fr 7fr;align-items:center;background:#cfe5e1}.tools article:last-child{background:#dfe3e8}.tools .txt{gap:16px}.tools .trio{padding:0 4%}
+.tools .vel{grid-column:1/-1;grid-template-columns:5fr 7fr;align-items:center;background:#cfe5e1}.tools article:last-child{background:#dfe3e8}.tools .qan{background:#e9e2c6}.tools .wat{background:#ead5bd}.tools [data-r=voxsprite]{background:#dbe6d3}.tools .clip{background:#efd7e2}.tools .orb{background:#d3dff2}.tools .sky{background:#f3dfc0}.tools .txt{gap:16px}.tools .trio{padding:0 4%}
 
 .more{padding-block:clamp(56px,7vw,96px)}.more h2{margin-bottom:20px}
 .more ul{border-top:1px solid var(--line)}
